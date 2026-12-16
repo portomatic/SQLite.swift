@@ -14,7 +14,7 @@ jobs:
     strategy:
       matrix:
         os: [macos-26, xcode-27]
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (startsWith(matrix.os, 'macos-') || startsWith(matrix.os, 'xcode-')) && 'macarm-xcode-27' || matrix.os }}
     env:
       IOS_SIMULATOR: 'iPhone 17'
       IOS_VERSION: 'latest'
